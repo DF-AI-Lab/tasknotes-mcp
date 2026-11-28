@@ -224,3 +224,8 @@ Cloudflare = df.ai.lab.hq account.
 - Old look kept at /tasknotes-mcp/old/ (Settings > Back to the old look).
 - /next/ now just redirects to the main app and removes its own copy.
 - Same data, same Passport, same Google Sheet: nothing moved.
+
+## Passport v0.4.0 (28 Nov 2026) = v2.01 / demo.v.22
+- 🔢 Number pad for the passcode: big on-screen buttons, no text box, so the phone can't pop up saved passwords.
+- Also brings Passport v0.3.4 (sign out keeps the Drive permission) and v0.3.5 (settings on one screen, ‹ Home at the top).
+- /old/ look still has Passport v0.3.3 (not touched).
