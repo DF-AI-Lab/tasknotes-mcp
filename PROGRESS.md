@@ -235,3 +235,8 @@ Cloudflare = df.ai.lab.hq account.
 - TaskNotes default = **7 days** (passport/theme.json "security": "remember"). Your choice is saved in your passport, so every device follows.
 - The old "stays open forever" (passport-lock.js) is gone: Passport decides now. 🔒 Lock now / Sign out still ask again straight away.
 - 🔐 Secrets still asks for the passcode every time.
+
+## ⏭️ Next time (28 Nov)
+- 🔐 Secrets still has its own passcode box (may pop up saved passwords): use Passport's number pad there too.
+- /old/ look still on Passport v0.3.3: update or retire it.
+- Passport "Lock all devices" (to-do in Passport-ID `passport-id.md`).
