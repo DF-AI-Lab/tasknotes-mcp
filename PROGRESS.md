@@ -229,3 +229,9 @@ Cloudflare = df.ai.lab.hq account.
 - 🔢 Number pad for the passcode: big on-screen buttons, no text box, so the phone can't pop up saved passwords.
 - Also brings Passport v0.3.4 (sign out keeps the Drive permission) and v0.3.5 (settings on one screen, ‹ Home at the top).
 - /old/ look still has Passport v0.3.3 (not touched).
+
+## Passport v0.4.1 (28 Nov 2026) = v2.02 / demo.v.23
+- 🔐 Choose how often it asks for your passcode: Passport settings → **Ask for passcode**: Open | 7 days | Every time.
+- TaskNotes default = **7 days** (passport/theme.json "security": "remember"). Your choice is saved in your passport, so every device follows.
+- The old "stays open forever" (passport-lock.js) is gone: Passport decides now. 🔒 Lock now / Sign out still ask again straight away.
+- 🔐 Secrets still asks for the passcode every time.

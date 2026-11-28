@@ -1,6 +1,7 @@
 {
   "name": "TaskNotes",
   "tagline": "Tasks and notes, on your phone.",
+  "security": "remember",
   "button": "Open my notes",
   "drive": "Todo",
   "font": "Geist",

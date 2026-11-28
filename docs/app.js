@@ -5,7 +5,7 @@
   'use strict';
   var S = window.Store, G = window.GSheet, $ = function (id) { return document.getElementById(id); };
   // bump these with every change: VERSION for the app, DEMO_VERSION for the demo
-  var VERSION = '2.01', DEMO_VERSION = '22';
+  var VERSION = '2.02', DEMO_VERSION = '23';
   var DEMO = new URLSearchParams(location.search).has('demo');
   var VER_LABEL = DEMO ? 'demo.v.' + DEMO_VERSION : 'v.' + VERSION;
   var SKEY = DEMO ? 'tn_demo_state_v1' : 'tn_state_v1';

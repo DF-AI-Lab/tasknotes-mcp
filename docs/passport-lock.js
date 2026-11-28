@@ -2,8 +2,7 @@
    This file keeps the old LockUI names, so app.js hardly changes.
    - Lock screen, passcode, backup codes, fingerprint: Passport (docs/passport/)
    - 🔐 Secrets: opened by the passport's hidden key (your passcode every time)
-   - Stays open: once your passport is on this phone it opens straight in, no passcode, even after closing.
-     Only 🔒 Lock now (Settings) or Sign out make it ask again.
+   - Stays open: Passport's level (Open / 7 days / Every time, default 7 days). 🔒 Lock now or Sign out make it ask again.
    - Google's sign-in (1 hour) is kept across closing the app too, so reopening doesn't pop Google up again. 🔐 Secrets keeps its own passcode + 1 min timer.
    - ☁️ Google: the same sign-in as Passport, the Sheet lives in App data - DON'T DELETE / DF…… / Todo */
 (function (root) {
@@ -15,7 +14,6 @@
   let o = null, ready = null;
   // locked = only after 🔒 Lock now or Sign out. Otherwise the app opens straight in.
   const stay = on => { try { on ? localStorage.removeItem(LOCKED) : localStorage.setItem(LOCKED, '1'); } catch {} };
-  const staying = () => { try { return localStorage.getItem(LOCKED) !== '1'; } catch { return true; } };
 
   // ☁️ keep Google's 1-hour sign-in when the app is closed (the passport keeps it for this tab only)
   function keepGoogle() {
@@ -50,8 +48,8 @@
   function start(opts) {
     o = Object.assign({name: () => '', setName: null, onEnter: null, onSignOut: null, demo: false}, opts);
     if (o.demo) { html.classList.remove('lockon'); o.onEnter && o.onEnter(); return; }
-    // signed in before (and not locked or signed out since) = open straight in, no passcode
-    if (staying() && Passport.find(email())) Passport.setUnlocked(APP, true);
+    // v2.02: how long it stays open = Passport's level (Settings → Ask for passcode: Open | 7 days | Every time).
+    // TaskNotes' default = 7 days (theme.json "security"). The old 'stay open forever' is gone.
     // Passport's own "Lock now" button counts too
     $('passport').addEventListener('click', e => { if (e.target.closest && e.target.closest('#lock')) stay(false); }, true);
     ready = fetch('passport/theme.json').then(r => r.json()).then(theme => {

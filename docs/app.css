@@ -303,6 +303,7 @@ html:not(.lockon) .lock{display:none}
 .lock .ps-ghost{background:var(--surface-2);color:var(--text);border:0}
 .lock .ps-google{background:linear-gradient(180deg,#fff,#d9dbe3);color:#0c0d12;border:0}
 .lock .ps-input{border-radius:12px}
+.lock .ps-seg button{text-align:center;justify-content:center;display:flex;align-items:center}
 .demobar{flex:none;background:#f2d675;color:#1b1400;font-weight:600;font-size:13px;padding:6px 14px;text-align:center}
 .demobar a{color:#1b1400}
 .app{position:relative}
